@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email</title>
+    <!-- Modern Sans-Serif Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CONVERTED: Load master styles first, then the verify page tweaks -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'verify.css' %}">
+</head>
+<body class="verify-page">
+
+    <div class="verify-container">
+        <div class="verify-card">
+            
+            <div class="icon-container">
+                <!-- An email icon to make it look polished -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 48px; height: 48px; color: #2563eb;">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </div>
+
+            <h2>Check your email</h2>
+            
+            <!-- CONVERTED: Made the email dynamic so Django can pass the actual user's email here -->
+            <p class="verify-subtitle">We sent a verification code to <strong>{{ email|default:"your email" }}</strong>. Please enter it below.</p>
+
+            <!-- CONVERTED: Added Django Messages to show verification errors (e.g., "Invalid code") -->
+            {% if messages %}
+                <div class="messages" style="color: #dc2626; background-color: #fee2e2; padding: 0.75rem; border-radius: 0.5rem; margin-bottom: 1rem; font-size: 0.875rem;">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- CONVERTED: URL routing and CSRF token added -->
+            <form action="{% url 'verify' %}" method="POST" id="otp-form">
+                {% csrf_token %}
+                
+                <div class="otp-inputs">
+                    <!-- FIXED: Added name attributes (otp1, otp2, etc.) so Django can receive the data -->
+                    <input type="text" name="otp1" maxlength="1" class="otp-input" autofocus required>
+                    <input type="text" name="otp2" maxlength="1" class="otp-input" required>
+                    <input type="text" name="otp3" maxlength="1" class="otp-input" required>
+                    <input type="text" name="otp4" maxlength="1" class="otp-input" required>
+                    <input type="text" name="otp5" maxlength="1" class="otp-input" required>
+                    <input type="text" name="otp6" maxlength="1" class="otp-input" required>
+                </div>
+                
+                <!-- FIXED: Removed the <a> tag so the button successfully POSTs the form -->
+                <button type="submit" class="btn-primary">Verify Email</button>
+            </form>
+
+            <!-- You can update this href later if you build a resend URL -->
+            <p class="resend-link">Didn't receive the code? <a href="#">Click to resend</a></p>
+            
+            <!-- CONVERTED: Django URL routing back to the signup page -->
+            <p class="back-link"><a href="{% url 'signup' %}">← Back to sign up</a></p>
+
+        </div>
+    </div>
+
+    <!-- Small script to auto-advance focus to the next input box -->
+    <script>
+        const inputs = document.querySelectorAll('.otp-input');
+        
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length > 0) {
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                }
+            });
+
+            // Handle backspace to go to the previous input
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && e.target.value === '') {
+                    if (index > 0) {
+                        inputs[index - 1].focus();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

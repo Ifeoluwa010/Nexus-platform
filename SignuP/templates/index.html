@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Platform - Build Faster</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CONVERTED: Django static tag for your CSS -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="landing-page">
+
+    <!-- Smart Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <!-- Replace with actual logo SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 28px; height: 28px; margin-right: 8px;">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            Nexus Platform
+        </div>
+        
+        <div class="nav-auth">
+            <!-- Django Auth Check -->
+            {% if user.is_authenticated %}
+                <span class="user-greeting">Welcome, {{ user.first_name }}!</span>
+                <a href="{% url 'logout' %}" class="btn-secondary nav-btn">Log out</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn-secondary nav-btn">Log in</a>
+                <a href="{% url 'signup' %}" class="btn-primary nav-btn">Sign up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-container">
+        <div class="hero-text">
+            <h1>The infrastructure for modern development.</h1>
+            <p>Nexus Platform gives you the tools to manage databases, authenticate users, and deploy applications instantly. Build faster and scale further with zero friction.</p>
+            
+            <div class="hero-cta">
+                <a href="{% url 'signup' %}" class="btn-primary cta-btn">Get Started for Free</a>
+                <p class="cta-subtext">No credit card required. 14-day free trial.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>Deploy your code to our global edge network in seconds, ensuring sub-millisecond latency for your users worldwide.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Enterprise Security</h3>
+            <p>Bank-grade encryption, built-in DDoS protection, and seamless OAuth2 integration right out of the box.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Infinite Scale</h3>
+            <p>From prototype to production. Our auto-scaling database architecture grows with your business effortlessly.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <p>© 2026 Nexus Platform Inc. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

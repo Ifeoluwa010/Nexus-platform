@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Email</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .email-wrapper {
+            width: 100%;
+            background-color: #f4f7f6;
+            padding: 40px 0;
+        }
+        .email-content {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .email-header {
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        .email-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .email-body {
+            padding: 40px;
+            color: #333333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        .email-body p {
+            margin: 0 0 20px 0;
+        }
+        .otp-container {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .otp-code {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: #1e293b;
+            margin: 0;
+        }
+        .email-footer {
+            background-color: #f8fafc;
+            padding: 20px 40px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .email-footer p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-content">
+            <div class="email-header">
+                <h1>Email Verification</h1>
+            </div>
+            <div class="email-body">
+                <p>Hello {{ name }},</p>
+                <p>Thank you for signing up! To complete your registration, please use the following verification code:</p>
+                
+                <div class="otp-container">
+                    <p class="otp-code">{{ otp }}</p>
+                </div>
+                
+                <p>Please enter this code on the verification page to activate your account. The code will expire shortly.</p>
+                <p>If you didn't request this, you can safely ignore this email.</p>
+                
+                <p>Best regards,<br>The Nexus Platform Team</p>
+            </div>
+            <div class="email-footer">
+                <p>&copy; {% now "Y" %} Nexus Platform. All rights reserved.</p>
+                <p>Please do not reply to this automated email.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
